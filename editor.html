@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Editor - AI Resume Builder</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo"><i class="fas fa-file-alt"></i> AI Resume Builder</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms of Service</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="form-container">
+            <h2>Build Your Resume</h2>
+            <div class="form-grid">
+                <div class="form-section">
+                    <form id="resumeForm">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input type="text" id="address">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="summary">Professional Summary</label>
+                            <textarea id="summary" rows="4" placeholder="Brief description of your professional background..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="skills">Skills (comma-separated)</label>
+                            <textarea id="skills" rows="3" placeholder="JavaScript, Python, React, Node.js..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="experience">Work Experience</label>
+                            <textarea id="experience" rows="6" placeholder="Job Title - Company Name (Year-Year)&#10;• Achievement 1&#10;• Achievement 2&#10;&#10;Job Title - Company Name (Year-Year)&#10;• Achievement 1"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="education">Education</label>
+                            <textarea id="education" rows="4" placeholder="Degree - University Name (Year)&#10;Relevant coursework, GPA, honors..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="projects">Projects (Optional)</label>
+                            <textarea id="projects" rows="4" placeholder="Project Name - Description&#10;Technologies used, achievements..."></textarea>
+                        </div>
+                        
+                        <button type="button" class="btn btn-primary" onclick="generatePreview()">
+                            <i class="fas fa-eye"></i> Generate Preview
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="preview-section">
+                    <div id="resumePreview" class="resume-preview">
+                        <p style="text-align: center; color: #666; margin-top: 2rem;">
+                            Fill in your details and click "Generate Preview" to see your resume
+                        </p>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 1rem;" id="downloadButtons" style="display: none;">
+                        <button class="btn btn-success" onclick="downloadPDF()">
+                            <i class="fas fa-download"></i> Download PDF
+                        </button>
+                        <button class="btn btn-primary" onclick="downloadImage()">
+                            <i class="fas fa-image"></i> Download Image
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
